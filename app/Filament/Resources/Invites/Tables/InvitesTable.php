@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Invites\Tables;
 
 use App\Enums\RsvpStatus;
+use App\Filament\Resources\Invites\Actions\InviteQrCodeActions;
 use App\Jobs\SendInviteEmail;
 use App\Models\Invite;
 use Filament\Actions\Action;
@@ -27,7 +28,15 @@ class InvitesTable
 
                 TextColumn::make('email')
                     ->searchable()
-                    ->copyable(),
+                    ->copyable()
+                    ->placeholder('No email'),
+
+                TextColumn::make('rsvp_link')
+                    ->label('RSVP Link')
+                    ->state(fn (Invite $record): string => $record->rsvpUrl())
+                    ->copyable()
+                    ->limit(30)
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('max_guests')
                     ->label('Max Guests')
@@ -65,7 +74,7 @@ class InvitesTable
                     ->requiresConfirmation()
                     ->modalHeading('Send Invite Email')
                     ->modalDescription('This will send the magic-link invite email to this guest.')
-                    ->visible(fn (Invite $record): bool => $record->rsvp_status === RsvpStatus::Pending)
+                    ->visible(fn (Invite $record): bool => $record->rsvp_status === RsvpStatus::Pending && filled($record->email))
                     ->action(function (Invite $record): void {
                         SendInviteEmail::dispatch($record);
 
@@ -74,11 +83,13 @@ class InvitesTable
                             ->success()
                             ->send();
                     }),
+                InviteQrCodeActions::view(),
                 EditAction::make(),
                 DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
+                    InviteQrCodeActions::bulkDownload(),
                     DeleteBulkAction::make(),
                 ]),
             ]);

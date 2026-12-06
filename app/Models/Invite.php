@@ -4,12 +4,17 @@ namespace App\Models;
 
 use App\Enums\RsvpStatus;
 use App\Observers\InviteObserver;
+use Database\Factories\InviteFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 class Invite extends Model
 {
+    /** @use HasFactory<InviteFactory> */
+    use HasFactory;
+
     protected $fillable = [
         'name',
         'email',
@@ -36,5 +41,10 @@ class Invite extends Model
     public function guests(): HasMany
     {
         return $this->hasMany(Guest::class);
+    }
+
+    public function rsvpUrl(): string
+    {
+        return route('rsvp.show', $this->token);
     }
 }

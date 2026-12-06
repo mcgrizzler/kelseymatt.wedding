@@ -87,7 +87,10 @@ class RsvpForm extends Component
         ]);
 
         $this->invite->load('guests');
-        Mail::to($this->invite->email)->queue(new RsvpConfirmationEmail($this->invite));
+
+        if (filled($this->invite->email)) {
+            Mail::to($this->invite->email)->queue(new RsvpConfirmationEmail($this->invite));
+        }
 
         $this->redirect(route('rsvp.confirm', $this->invite->token));
     }

@@ -20,8 +20,8 @@ class InviteImporter extends Importer
                 ->rules(['required', 'string', 'max:255']),
 
             ImportColumn::make('email')
-                ->requiredMapping()
-                ->rules(['required', 'email', 'max:255']),
+                ->castStateUsing(fn (?string $state): ?string => filled($state) ? trim($state) : null)
+                ->rules(['nullable', 'email', 'max:255']),
 
             ImportColumn::make('max_guests')
                 ->label('Max Guests')
@@ -32,6 +32,10 @@ class InviteImporter extends Importer
 
     public function resolveRecord(): Invite
     {
+        if (blank($this->data['email'] ?? null)) {
+            return new Invite;
+        }
+
         return Invite::firstOrNew(['email' => $this->data['email']]);
     }
 

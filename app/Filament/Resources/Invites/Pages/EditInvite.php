@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Invites\Pages;
 
+use App\Filament\Resources\Invites\Actions\InviteQrCodeActions;
 use App\Filament\Resources\Invites\InviteResource;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
@@ -13,6 +14,7 @@ class EditInvite extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            InviteQrCodeActions::view(),
             DeleteAction::make(),
         ];
     }

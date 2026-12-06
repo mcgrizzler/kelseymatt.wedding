@@ -17,8 +17,8 @@ class InviteForm
 
                 TextInput::make('email')
                     ->email()
-                    ->required()
-                    ->maxLength(255),
+                    ->maxLength(255)
+                    ->helperText('Optional. Leave blank for paper-only invites (use the QR code instead).'),
 
                 TextInput::make('max_guests')
                     ->label('Max Guests Allowed')
