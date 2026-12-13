@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\QrCodeFormat;
 use App\Filament\Resources\Invites\Pages\EditInvite;
 use App\Filament\Resources\Invites\Pages\ListInvites;
 use App\Models\Invite;
@@ -43,18 +44,41 @@ class InviteQrCodeTest extends TestCase
         [$first, $second] = Invite::factory()->count(2)->create();
         $qrCode = app(InviteQrCode::class);
 
-        $firstSvg = $qrCode->svg($first);
+        $firstSvg = $qrCode->render($first);
 
         $this->assertStringContainsString('<svg', $firstSvg);
         $this->assertStringStartsWith('<?xml', $firstSvg);
-        $this->assertNotSame($firstSvg, $qrCode->svg($second));
+        $this->assertNotSame($firstSvg, $qrCode->render($second));
+    }
+
+    public function test_renders_png(): void
+    {
+        if (! extension_loaded('gd') && ! extension_loaded('imagick')) {
+            $this->markTestSkipped('PNG output requires the gd or imagick extension.');
+        }
+
+        $invite = Invite::factory()->create();
+
+        $png = app(InviteQrCode::class)->render($invite, QrCodeFormat::Png);
+
+        $this->assertStringStartsWith("\x89PNG", $png);
+        $this->assertSame([1200, 1200], array_slice(getimagesizefromstring($png), 0, 2));
+    }
+
+    public function test_renders_eps(): void
+    {
+        $invite = Invite::factory()->create();
+
+        $eps = app(InviteQrCode::class)->render($invite, QrCodeFormat::Eps);
+
+        $this->assertStringStartsWith('%!PS-Adobe', $eps);
     }
 
     public function test_inline_svg_omits_the_xml_header(): void
     {
         $invite = Invite::factory()->create();
 
-        $svg = app(InviteQrCode::class)->svg($invite, withXmlHeader: false);
+        $svg = app(InviteQrCode::class)->inlineSvg($invite);
 
         $this->assertStringStartsWith('<svg', $svg);
     }
@@ -63,7 +87,11 @@ class InviteQrCodeTest extends TestCase
     {
         $invite = Invite::factory()->create(['name' => 'Jane & John Doe']);
 
-        $this->assertSame("jane-john-doe-{$invite->id}.svg", app(InviteQrCode::class)->filename($invite));
+        $qrCode = app(InviteQrCode::class);
+
+        $this->assertSame("jane-john-doe-{$invite->id}.svg", $qrCode->filename($invite));
+        $this->assertSame("jane-john-doe-{$invite->id}.png", $qrCode->filename($invite, QrCodeFormat::Png));
+        $this->assertSame("jane-john-doe-{$invite->id}.eps", $qrCode->filename($invite, QrCodeFormat::Eps));
     }
 
     public function test_zip_contains_one_svg_per_invite(): void
@@ -78,7 +106,25 @@ class InviteQrCodeTest extends TestCase
         $this->assertSame(3, $zip->numFiles);
 
         foreach ($invites as $invite) {
-            $this->assertSame($qrCode->svg($invite), $zip->getFromName($qrCode->filename($invite)));
+            $this->assertSame($qrCode->render($invite), $zip->getFromName($qrCode->filename($invite)));
+        }
+
+        $zip->close();
+        unlink($path);
+    }
+
+    public function test_zip_uses_the_chosen_format(): void
+    {
+        $invites = Invite::factory()->count(2)->create();
+        $qrCode = app(InviteQrCode::class);
+
+        $path = $qrCode->zip($invites, QrCodeFormat::Eps);
+
+        $zip = new ZipArchive;
+        $this->assertTrue($zip->open($path));
+
+        foreach ($invites as $invite) {
+            $this->assertNotFalse($zip->locateName($qrCode->filename($invite, QrCodeFormat::Eps)));
         }
 
         $zip->close();
@@ -106,6 +152,31 @@ class InviteQrCodeTest extends TestCase
             ->assertFileDownloaded(app(InviteQrCode::class)->filename($invite));
     }
 
+    public function test_admin_can_download_qr_code_as_png(): void
+    {
+        if (! extension_loaded('gd') && ! extension_loaded('imagick')) {
+            $this->markTestSkipped('PNG output requires the gd or imagick extension.');
+        }
+
+        $this->actingAsAdmin();
+        $invite = Invite::factory()->create();
+
+        Livewire::test(ListInvites::class)
+            ->callAction(TestAction::make('qrCode')->table($invite), ['format' => QrCodeFormat::Png->value])
+            ->assertHasNoFormErrors()
+            ->assertFileDownloaded(app(InviteQrCode::class)->filename($invite, QrCodeFormat::Png), contentType: 'image/png');
+    }
+
+    public function test_download_rejects_unknown_format(): void
+    {
+        $this->actingAsAdmin();
+        $invite = Invite::factory()->create();
+
+        Livewire::test(ListInvites::class)
+            ->callAction(TestAction::make('qrCode')->table($invite), ['format' => 'gif'])
+            ->assertHasFormErrors(['format']);
+    }
+
     public function test_admin_can_download_qr_code_from_edit_page(): void
     {
         $this->actingAsAdmin();
@@ -124,7 +195,22 @@ class InviteQrCodeTest extends TestCase
         Livewire::test(ListInvites::class)
             ->selectTableRecords($invites)
             ->callAction(TestAction::make('downloadQrCodes')->table()->bulk())
-            ->assertFileDownloaded('wedding-qr-codes.zip');
+            ->assertFileDownloaded('wedding-qr-codes-svg.zip');
+    }
+
+    public function test_admin_can_bulk_download_qr_codes_as_png(): void
+    {
+        if (! extension_loaded('gd') && ! extension_loaded('imagick')) {
+            $this->markTestSkipped('PNG output requires the gd or imagick extension.');
+        }
+
+        $this->actingAsAdmin();
+        $invites = Invite::factory()->count(2)->create();
+
+        Livewire::test(ListInvites::class)
+            ->selectTableRecords($invites)
+            ->callAction(TestAction::make('downloadQrCodes')->table()->bulk(), ['format' => QrCodeFormat::Png->value])
+            ->assertFileDownloaded('wedding-qr-codes-png.zip');
     }
 
     public function test_guest_cannot_access_admin_invites(): void
