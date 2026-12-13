@@ -1,5 +1,6 @@
 <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
-    <div style="width: 16rem; padding: 0.5rem; background: #fff; border-radius: 0.5rem;">
+    <div class="invite-qr-code" style="width: 16rem; padding: 0.5rem; background: #fff; border-radius: 0.5rem;">
+        <style>.invite-qr-code svg { display: block; width: 100%; height: auto; }</style>
         {!! $svg !!}
     </div>
 

@@ -3,12 +3,9 @@
 namespace App\Support;
 
 use App\Models\Invite;
-use chillerlan\QRCode\Common\EccLevel;
-use chillerlan\QRCode\Output\QROutputInterface;
-use chillerlan\QRCode\QRCode;
-use chillerlan\QRCode\QROptions;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
+use Linkxtr\QrCode\Facades\QrCode;
 use RuntimeException;
 use ZipArchive;
 
@@ -19,18 +16,13 @@ class InviteQrCode
      */
     public function svg(Invite $invite, bool $withXmlHeader = true): string
     {
-        $options = new QROptions([
-            'outputType' => QROutputInterface::MARKUP_SVG,
-            'outputBase64' => false,
-            'eccLevel' => EccLevel::M,
-            'addQuietzone' => true,
-            'quietzoneSize' => 4,
-            'svgAddXmlHeader' => $withXmlHeader,
-            'drawLightModules' => false,
-            'connectPaths' => true,
-        ]);
+        $qrCode = QrCode::format('svg')
+            ->size(600)
+            ->margin(4)
+            ->errorCorrection('M')
+            ->generate($invite->rsvpUrl());
 
-        return (new QRCode($options))->render($invite->rsvpUrl());
+        return $withXmlHeader ? (string) $qrCode : $qrCode->toHtml();
     }
 
     public function filename(Invite $invite): string
