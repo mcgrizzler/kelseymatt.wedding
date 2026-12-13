@@ -32,21 +32,13 @@
 
             <div class="divide-y divide-sand-100">
                 @foreach ($invite->guests as $guest)
-                    <div class="py-4 flex items-start justify-between gap-4">
-                        <div>
-                            <p class="font-medium text-lagoon-900">
-                                {{ $guest->name }}
-                                @if ($guest->is_primary)
-                                    <span class="ml-2 text-xs font-normal text-lagoon-400 uppercase tracking-wide">you</span>
-                                @endif
-                            </p>
-                            @if ($guest->dietary_restrictions)
-                                <p class="text-sm text-lagoon-500 mt-0.5">{{ $guest->dietary_restrictions }}</p>
+                    <div class="py-4">
+                        <p class="font-medium text-lagoon-900">
+                            {{ $guest->name }}
+                            @if ($guest->is_primary)
+                                <span class="ml-2 text-xs font-normal text-lagoon-400 uppercase tracking-wide">you</span>
                             @endif
-                        </div>
-                        <span class="shrink-0 rounded-full bg-sand-100 px-3 py-1 text-sm text-lagoon-700">
-                            {{ $guest->meal_choice ?? 'No meal selected' }}
-                        </span>
+                        </p>
                     </div>
                 @endforeach
             </div>

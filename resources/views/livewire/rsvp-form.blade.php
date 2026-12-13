@@ -27,6 +27,25 @@
             <p class="text-sm text-coral-600 mb-4">{{ $message }}</p>
         @enderror
 
+        {{-- Contact email (shown once they've answered) --}}
+        @if($attending !== '')
+            <div class="mb-6">
+                <label for="rsvp-email" class="block text-sm font-medium text-lagoon-700 mb-1">
+                    Your Email <span class="text-coral-500">*</span>
+                </label>
+                <input type="email"
+                       id="rsvp-email"
+                       wire:model="email"
+                       autocomplete="email"
+                       class="w-full rounded-xl border border-sand-200 bg-white px-4 py-2.5 text-lagoon-900 focus:border-lagoon-400 focus:outline-none focus:ring-2 focus:ring-lagoon-200"
+                       placeholder="you@example.com">
+                <p class="text-xs text-lagoon-500 mt-1">We'll send your RSVP confirmation and any updates here.</p>
+                @error('email')
+                    <p class="text-sm text-coral-600 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+        @endif
+
         {{-- Guest fields (shown when attending) --}}
         @if($attending === 'yes')
             @foreach($guests as $index => $guest)
@@ -55,33 +74,6 @@
                             @error("guests.{$index}.name")
                                 <p class="text-sm text-coral-600 mt-1">{{ $message }}</p>
                             @enderror
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-medium text-lagoon-700 mb-1">
-                                Meal Choice <span class="text-coral-500">*</span>
-                            </label>
-                            <select wire:model="guests.{{ $index }}.meal_choice"
-                                    class="w-full rounded-xl border border-sand-200 bg-white px-4 py-2.5 text-lagoon-900 focus:border-lagoon-400 focus:outline-none focus:ring-2 focus:ring-lagoon-200">
-                                <option value="">Select a meal…</option>
-                                @foreach($mealOptions as $meal)
-                                    <option value="{{ $meal }}">{{ $meal }}</option>
-                                @endforeach
-                            </select>
-                            @error("guests.{$index}.meal_choice")
-                                <p class="text-sm text-coral-600 mt-1">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-medium text-lagoon-700 mb-1">
-                                Dietary Restrictions
-                                <span class="text-lagoon-400 font-normal">(optional)</span>
-                            </label>
-                            <textarea wire:model="guests.{{ $index }}.dietary_restrictions"
-                                      rows="2"
-                                      placeholder="Allergies, dietary needs…"
-                                      class="w-full rounded-xl border border-sand-200 bg-white px-4 py-2.5 text-lagoon-900 focus:border-lagoon-400 focus:outline-none focus:ring-2 focus:ring-lagoon-200 resize-none"></textarea>
                         </div>
                     </div>
                 </div>

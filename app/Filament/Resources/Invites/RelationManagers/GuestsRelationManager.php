@@ -6,8 +6,6 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -28,17 +26,6 @@ class GuestsRelationManager extends RelationManager
                     ->required()
                     ->maxLength(255),
 
-                Select::make('meal_choice')
-                    ->options(
-                        collect(config('wedding.meal_options', []))
-                            ->mapWithKeys(fn (string $option) => [$option => $option])
-                    )
-                    ->nullable(),
-
-                Textarea::make('dietary_restrictions')
-                    ->maxLength(1000)
-                    ->columnSpanFull(),
-
                 Toggle::make('is_primary')
                     ->label('Primary Guest'),
             ]);
@@ -54,13 +41,6 @@ class GuestsRelationManager extends RelationManager
                     ->boolean(),
 
                 TextColumn::make('name'),
-
-                TextColumn::make('meal_choice')
-                    ->placeholder('None selected'),
-
-                TextColumn::make('dietary_restrictions')
-                    ->limit(40)
-                    ->placeholder('None'),
             ])
             ->recordActions([
                 EditAction::make(),

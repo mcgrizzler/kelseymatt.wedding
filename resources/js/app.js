@@ -35,7 +35,7 @@ function initCountdown() {
     requestAnimationFrame(tick);
 }
 
-// Hide guest/meal fields when the guest declines.
+// Hide guest fields when the guest declines.
 function initRsvpToggle() {
     const fields = document.getElementById('attending-fields');
     const group = document.getElementById('attending-group');

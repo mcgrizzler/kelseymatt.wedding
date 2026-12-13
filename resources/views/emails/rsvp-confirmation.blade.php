@@ -7,7 +7,7 @@ Dear {{ $invite->name }},
 We're so excited — your RSVP is confirmed! Here's a summary of your party:
 
 @foreach ($invite->guests as $guest)
-- **{{ $guest->name }}** — {{ $guest->meal_choice }}{{ $guest->dietary_restrictions ? ' *('. $guest->dietary_restrictions .')*' : '' }}
+- **{{ $guest->name }}**
 @endforeach
 
 **{{ config('wedding.partner_one') }} & {{ config('wedding.partner_two') }}**
