@@ -8,8 +8,7 @@
                        wire:model.live="attending">
                 <div class="cursor-pointer rounded-xl border-2 p-4 text-center transition
                             border-sand-200 peer-checked:border-lagoon-500 peer-checked:bg-lagoon-50">
-                    <span class="block text-2xl mb-1">🎉</span>
-                    <span class="font-medium text-lagoon-800">Joyfully Accepts</span>
+                    <span class="font-medium text-lagoon-800">Accept</span>
                 </div>
             </label>
             <label class="flex-1">
@@ -17,8 +16,7 @@
                        wire:model.live="attending">
                 <div class="cursor-pointer rounded-xl border-2 p-4 text-center transition
                             border-sand-200 peer-checked:border-coral-400 peer-checked:bg-coral-50">
-                    <span class="block text-2xl mb-1">💌</span>
-                    <span class="font-medium text-lagoon-800">Regretfully Declines</span>
+                    <span class="font-medium text-lagoon-800">Reject</span>
                 </div>
             </label>
         </div>
@@ -89,6 +87,18 @@
                     <span class="text-lagoon-400">({{ count($guests) }}/{{ $invite->max_guests }})</span>
                 </button>
             @endif
+        @endif
+
+        {{-- Overnight / hotel reminder (shown when attending) --}}
+        @if($attending === 'yes')
+            <div class="mb-6 rounded-2xl bg-lagoon-50 ring-1 ring-lagoon-100 px-5 py-4 text-sm text-lagoon-700">
+                <p class="font-semibold text-lagoon-800">Plan to stay overnight</p>
+                <p class="mt-1">
+                    The celebration runs into the evening, so you'll need to book a hotel in {{ config('wedding.venue.city') }}.
+                    Rooms on the island fill up fast, so we recommend booking early.
+                    <a href="{{ route('info') }}#travel" target="_blank" class="font-medium text-lagoon-800 underline underline-offset-2 hover:text-coral-500 transition">Travel &amp; stay tips</a>
+                </p>
+            </div>
         @endif
 
         {{-- Submit --}}

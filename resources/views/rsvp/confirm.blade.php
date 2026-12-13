@@ -45,6 +45,17 @@
         </div>
     @endif
 
+    @if ($confirmed)
+        <div class="rounded-2xl bg-sand-100 ring-1 ring-sand-300 px-6 py-5 text-sm text-lagoon-700 mb-6 text-left">
+            <p class="font-semibold text-lagoon-800">Don't forget to book a hotel</p>
+            <p class="mt-1">
+                This is an overnight trip, so you'll need a place to stay in {{ config('wedding.venue.city') }}.
+                Rooms fill up fast, so book early.
+                <a href="{{ route('info') }}#travel" class="font-medium text-lagoon-800 underline underline-offset-2 hover:text-coral-500 transition">See travel &amp; stay tips</a>
+            </p>
+        </div>
+    @endif
+
     <div class="rounded-2xl bg-lagoon-50 ring-1 ring-lagoon-100 px-6 py-5 text-sm text-lagoon-700 mb-8">
         <p>Need to make a change?
             <a href="{{ route('rsvp.show', $invite->token) }}" class="font-medium text-lagoon-800 underline underline-offset-2 hover:text-coral-500 transition">

@@ -60,7 +60,7 @@
 
         {{-- Two-up info --}}
         <section class="grid gap-6 sm:grid-cols-2">
-            <div class="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-sand-200">
+            <div id="travel" class="scroll-mt-24 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-sand-200">
                 <h3 class="font-serif text-2xl text-lagoon-800">Travel &amp; Stay</h3>
                 <p class="mt-3 text-lagoon-600">
                     Avalon has plenty of accommodations to fit every style and budget &mdash; from cozy inns to

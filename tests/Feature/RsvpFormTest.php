@@ -166,4 +166,40 @@ class RsvpFormTest extends TestCase
             ->assertSee('Party Person')
             ->assertDontSee('No meal selected');
     }
+
+    public function test_hotel_reminder_shows_only_when_accepting(): void
+    {
+        $invite = Invite::factory()->create();
+
+        Livewire::test(RsvpForm::class, ['invite' => $invite])
+            ->assertDontSee('Plan to stay overnight')
+            ->set('attending', 'yes')
+            ->assertSee('Plan to stay overnight')
+            ->set('attending', 'no')
+            ->assertDontSee('Plan to stay overnight');
+    }
+
+    public function test_confirmation_page_reminds_attendees_to_book_hotel(): void
+    {
+        $confirmed = Invite::factory()->create(['rsvp_status' => RsvpStatus::Confirmed]);
+        $confirmed->guests()->create(['name' => 'Party Person', 'is_primary' => true]);
+        $declined = Invite::factory()->create(['rsvp_status' => RsvpStatus::Declined]);
+
+        $this->get(route('rsvp.confirm', $confirmed->token))
+            ->assertSee("Don't forget to book a hotel", false)
+            ->assertSee(route('info').'#travel', false);
+
+        $this->get(route('rsvp.confirm', $declined->token))
+            ->assertDontSee("Don't forget to book a hotel", false);
+    }
+
+    public function test_confirmation_email_reminds_attendees_to_book_hotel(): void
+    {
+        $confirmed = Invite::factory()->create(['rsvp_status' => RsvpStatus::Confirmed]);
+        $confirmed->guests()->create(['name' => 'Party Person', 'is_primary' => true]);
+        $declined = Invite::factory()->create(['rsvp_status' => RsvpStatus::Declined]);
+
+        (new RsvpConfirmationEmail($confirmed->load('guests')))->assertSeeInHtml("Don't forget to book a hotel", false);
+        (new RsvpConfirmationEmail($declined->load('guests')))->assertDontSeeInHtml("Don't forget to book a hotel", false);
+    }
 }

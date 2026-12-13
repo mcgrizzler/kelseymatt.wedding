@@ -14,6 +14,10 @@ We're so excited — your RSVP is confirmed! Here's a summary of your party:
 {{ config('wedding.date_pretty') }} · {{ config('wedding.time') }}
 {{ config('wedding.venue.name') }}, {{ config('wedding.venue.city') }}
 
+<x-mail::panel>
+**Don't forget to book a hotel.** This is an overnight trip, so you'll need a place to stay in {{ config('wedding.venue.city') }}. Rooms fill up fast, so we recommend booking early. [See travel & stay tips]({{ route('info') }}#travel)
+</x-mail::panel>
+
 @else
 # Thank you for letting us know
 
