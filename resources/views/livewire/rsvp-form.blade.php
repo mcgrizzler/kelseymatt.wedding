@@ -37,7 +37,10 @@
                        autocomplete="email"
                        class="w-full rounded-xl border border-sand-200 bg-white px-4 py-2.5 text-lagoon-900 focus:border-lagoon-400 focus:outline-none focus:ring-2 focus:ring-lagoon-200"
                        placeholder="you@example.com">
-                <p class="text-xs text-lagoon-500 mt-1">We'll send your RSVP confirmation and any updates here.</p>
+                <div class="text-xs text-lagoon-500 mt-2 space-y-1">
+                    <p>We need your email because we'll be asking you to choose your meal closer to the date, and so we can send you updates about the wedding.</p>
+                    <p>We built this website ourselves. Your information will never be shared with anyone, and it will be deleted after the wedding.</p>
+                </div>
                 @error('email')
                     <p class="text-sm text-coral-600 mt-1">{{ $message }}</p>
                 @enderror
