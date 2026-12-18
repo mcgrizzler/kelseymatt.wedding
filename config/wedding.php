@@ -37,7 +37,7 @@ return [
     | RSVP
     |--------------------------------------------------------------------------
     */
-    'rsvp_deadline' => 'Feburary 1st, 2027',
+    'rsvp_deadline' => 'February 1st, 2027',
     'max_guests' => 2,
 
     /*

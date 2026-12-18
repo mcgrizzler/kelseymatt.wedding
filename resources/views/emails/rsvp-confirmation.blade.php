@@ -10,8 +10,8 @@ We're so excited — your RSVP is confirmed! Here's a summary of your party:
 - **{{ $guest->name }}**
 @endforeach
 
-**{{ config('wedding.partner_one') }} & {{ config('wedding.partner_two') }}**
-{{ config('wedding.date_pretty') }} · {{ config('wedding.time') }}
+**{{ config('wedding.partner_one') }} & {{ config('wedding.partner_two') }}**<br>
+{{ config('wedding.date_pretty') }} · {{ config('wedding.time') }}<br>
 {{ config('wedding.venue.name') }}, {{ config('wedding.venue.city') }}
 
 <x-mail::panel>
