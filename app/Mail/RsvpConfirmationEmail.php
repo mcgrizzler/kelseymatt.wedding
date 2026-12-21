@@ -27,7 +27,7 @@ class RsvpConfirmationEmail extends Mailable
         return new Content(
             markdown: 'emails.rsvp-confirmation',
             with: [
-                'editUrl' => url('/rsvp/'.$this->invite->token),
+                'editUrl' => $this->invite->rsvpUrl(),
             ],
         );
     }

@@ -12,6 +12,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Notifications\Notification;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -32,11 +33,15 @@ class InvitesTable
                     ->placeholder('No email'),
 
                 TextColumn::make('rsvp_link')
-                    ->label('RSVP Link')
+                    ->label('RSVP / QR Link')
                     ->state(fn (Invite $record): string => $record->rsvpUrl())
                     ->copyable()
+                    ->copyMessage('Link copied')
+                    ->icon(Heroicon::OutlinedClipboardDocument)
+                    ->iconPosition('after')
+                    ->tooltip('Click to copy')
                     ->limit(30)
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->toggleable(),
 
                 TextColumn::make('max_guests')
                     ->label('Max Guests')

@@ -27,7 +27,7 @@ class InviteEmail extends Mailable
         return new Content(
             markdown: 'emails.invite',
             with: [
-                'rsvpUrl' => url('/rsvp/'.$this->invite->token),
+                'rsvpUrl' => $this->invite->rsvpUrl(),
             ],
         );
     }

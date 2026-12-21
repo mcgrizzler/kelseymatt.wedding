@@ -11,7 +11,7 @@ class ValidateRsvpToken
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $invite = Invite::where('token', $request->route('token'))->first();
+        $invite = Invite::findByRsvpKey((string) $request->route('token'));
 
         if (! $invite) {
             abort(404);

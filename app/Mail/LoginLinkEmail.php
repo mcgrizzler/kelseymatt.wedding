@@ -27,7 +27,7 @@ class LoginLinkEmail extends Mailable
         return new Content(
             markdown: 'emails.login-link',
             with: [
-                'rsvpUrl' => url('/rsvp/'.$this->invite->token),
+                'rsvpUrl' => $this->invite->rsvpUrl(),
             ],
         );
     }

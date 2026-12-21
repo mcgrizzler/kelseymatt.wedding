@@ -35,7 +35,7 @@ class InviteQrCodeTest extends TestCase
     {
         $invite = Invite::factory()->create();
 
-        $this->assertSame(route('rsvp.show', $invite->token), $invite->rsvpUrl());
+        $this->assertSame(route('rsvp.show', $invite->rsvpKey()), $invite->rsvpUrl());
         $this->get($invite->rsvpUrl())->assertOk();
     }
 
@@ -140,6 +140,42 @@ class InviteQrCodeTest extends TestCase
             ->mountAction(TestAction::make('qrCode')->table($invite))
             ->assertMountedActionModalSee($invite->rsvpUrl())
             ->assertMountedActionModalSeeHtml('<svg');
+    }
+
+    public function test_edit_page_shows_the_qr_code_link(): void
+    {
+        $this->actingAsAdmin();
+        $invite = Invite::factory()->create();
+
+        Livewire::test(EditInvite::class, ['record' => $invite->id])
+            ->assertSchemaStateSet(['rsvp_link' => $invite->rsvpUrl()]);
+    }
+
+    public function test_saving_the_edit_page_does_not_persist_the_qr_code_link(): void
+    {
+        $this->actingAsAdmin();
+        $invite = Invite::factory()->create();
+        $originalToken = $invite->token;
+
+        Livewire::test(EditInvite::class, ['record' => $invite->id])
+            ->fillForm(['name' => 'Renamed Guest'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $invite->refresh();
+
+        $this->assertSame('Renamed Guest', $invite->name);
+        $this->assertSame($originalToken, $invite->token);
+    }
+
+    public function test_table_shows_the_qr_code_link_by_default(): void
+    {
+        $this->actingAsAdmin();
+        $invite = Invite::factory()->create();
+
+        Livewire::test(ListInvites::class)
+            ->assertTableColumnVisible('rsvp_link')
+            ->assertTableColumnStateSet('rsvp_link', $invite->rsvpUrl(), $invite);
     }
 
     public function test_admin_can_download_qr_code_from_table(): void

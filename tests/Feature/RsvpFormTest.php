@@ -53,7 +53,7 @@ class RsvpFormTest extends TestCase
             ->set('guests.1.name', 'John Doe')
             ->call('submit')
             ->assertHasNoErrors()
-            ->assertRedirect(route('rsvp.confirm', $invite->token));
+            ->assertRedirect(route('rsvp.confirm', $invite->rsvpKey()));
 
         $invite->refresh();
 
