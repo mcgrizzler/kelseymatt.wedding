@@ -1,0 +1,351 @@
+/*
+ * Wedding email theme: mirrors the site's palette (resources/css/app.css).
+ * Inlined by Laravel's CSS inliner, so keep to plain, client-safe CSS.
+ */
+
+/* Base */
+
+body,
+body *:not(html):not(style):not(br):not(tr):not(code) {
+    box-sizing: border-box;
+    font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+    position: relative;
+}
+
+body {
+    -webkit-text-size-adjust: none;
+    background-color: #faf9f6;
+    color: #1a3f2c;
+    height: 100%;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+    width: 100% !important;
+}
+
+p,
+ul,
+ol,
+blockquote {
+    line-height: 1.5;
+    text-align: start;
+}
+
+a {
+    color: #2d7350;
+}
+
+a img {
+    border: none;
+}
+
+/* Typography */
+
+h1 {
+    color: #1f4d36;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 26px;
+    font-weight: 500;
+    margin-top: 0;
+    text-align: center;
+}
+
+h2 {
+    color: #1f4d36;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin-top: 0;
+    text-align: start;
+}
+
+h3 {
+    color: #1f4d36;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 16px;
+    font-weight: 500;
+    margin-top: 0;
+    text-align: start;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.5em;
+    margin-top: 0;
+    text-align: start;
+}
+
+p.sub {
+    font-size: 13px;
+}
+
+strong {
+    color: #1f4d36;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Layout */
+
+.wrapper {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    background-color: #f4f1ea;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.content {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+/* Header */
+
+.header {
+    padding: 32px 0 24px;
+    text-align: center;
+}
+
+.header a {
+    color: #265f43;
+    display: inline-block;
+    font-family: 'Great Vibes', 'Brush Script MT', cursive;
+    font-size: 44px;
+    line-height: 1.1;
+    text-decoration: none;
+}
+
+.header .ampersand {
+    color: #3a8f61;
+    font-family: 'Great Vibes', 'Brush Script MT', cursive;
+    font-size: 30px;
+}
+
+.header .tagline {
+    color: #3a8f61;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin: 6px 0 0;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* Body */
+
+.body {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    background-color: #f4f1ea;
+    border-bottom: 1px solid #f4f1ea;
+    border-top: 1px solid #f4f1ea;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.inner-body {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 570px;
+    background-color: #faf9f6;
+    border: 1px solid #e8e2d5;
+    border-radius: 16px;
+    border-top: 4px solid #265f43;
+    box-shadow: 0 2px 6px rgba(31, 77, 54, 0.08);
+    margin: 0 auto;
+    padding: 0;
+    width: 570px;
+}
+
+.inner-body a {
+    word-break: break-all;
+}
+
+/* Subcopy */
+
+.subcopy {
+    border-top: 1px solid #e8e2d5;
+    margin-top: 25px;
+    padding-top: 25px;
+}
+
+.subcopy p {
+    font-size: 14px;
+}
+
+/* Footer */
+
+.footer {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 570px;
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+    width: 570px;
+}
+
+.footer .content-cell {
+    padding: 24px 0 36px;
+}
+
+.footer-band {
+    background-color: #265f43;
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+}
+
+.footer .names {
+    color: #ffffff;
+    font-family: 'Great Vibes', 'Brush Script MT', cursive;
+    font-size: 34px;
+    line-height: 1.1;
+    margin: 0;
+    text-align: center;
+}
+
+.footer .date {
+    color: #ddf0e4;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin: 8px 0 0;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.footer .venue {
+    color: #bde1cc;
+    font-size: 14px;
+    margin: 4px 0 0;
+    text-align: center;
+}
+
+.footer a {
+    color: #ddf0e4;
+    text-decoration: underline;
+}
+
+/* Tables */
+
+.table table {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    margin: 30px auto;
+    width: 100%;
+}
+
+.table th {
+    border-bottom: 1px solid #e8e2d5;
+    margin: 0;
+    padding-bottom: 8px;
+}
+
+.table td {
+    color: #1a3f2c;
+    font-size: 15px;
+    line-height: 18px;
+    margin: 0;
+    padding: 10px 0;
+}
+
+.content-cell {
+    max-width: 100vw;
+    padding: 36px 40px;
+}
+
+/* Buttons */
+
+.action {
+    -premailer-cellpadding: 0;
+    -premailer-cellspacing: 0;
+    -premailer-width: 100%;
+    margin: 30px auto;
+    padding: 0;
+    text-align: center;
+    width: 100%;
+    float: unset;
+}
+
+.button {
+    -webkit-text-size-adjust: none;
+    border-radius: 9999px;
+    color: #fff;
+    display: inline-block;
+    font-size: 17px;
+    font-weight: 500;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.button-blue,
+.button-primary {
+    background-color: #3a8f61;
+    border-bottom: 12px solid #3a8f61;
+    border-left: 32px solid #3a8f61;
+    border-right: 32px solid #3a8f61;
+    border-top: 12px solid #3a8f61;
+}
+
+.button-green,
+.button-success {
+    background-color: #2d7350;
+    border-bottom: 12px solid #2d7350;
+    border-left: 32px solid #2d7350;
+    border-right: 32px solid #2d7350;
+    border-top: 12px solid #2d7350;
+}
+
+.button-red,
+.button-error {
+    background-color: #b4432f;
+    border-bottom: 12px solid #b4432f;
+    border-left: 32px solid #b4432f;
+    border-right: 32px solid #b4432f;
+    border-top: 12px solid #b4432f;
+}
+
+/* Panels */
+
+.panel {
+    border-left: #3a8f61 solid 4px;
+    margin: 21px 0;
+}
+
+.panel-content {
+    background-color: #f1f8f4;
+    border-radius: 0 8px 8px 0;
+    color: #1a3f2c;
+    padding: 16px;
+}
+
+.panel-content p {
+    color: #1a3f2c;
+}
+
+.panel-item {
+    padding: 0;
+}
+
+.panel-item p:last-of-type {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Utilities */
+
+.break-all {
+    word-break: break-all;
+}
