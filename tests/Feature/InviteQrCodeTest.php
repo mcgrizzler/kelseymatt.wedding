@@ -62,7 +62,7 @@ class InviteQrCodeTest extends TestCase
         $png = app(InviteQrCode::class)->render($invite, QrCodeFormat::Png);
 
         $this->assertStringStartsWith("\x89PNG", $png);
-        $this->assertSame([1200, 1200], array_slice(getimagesizefromstring($png), 0, 2));
+        $this->assertSame([1200, 1440], array_slice(getimagesizefromstring($png), 0, 2), 'PNG should be the QR code plus a band for the name and link.');
     }
 
     public function test_renders_eps(): void
@@ -72,6 +72,38 @@ class InviteQrCodeTest extends TestCase
         $eps = app(InviteQrCode::class)->render($invite, QrCodeFormat::Eps);
 
         $this->assertStringStartsWith('%!PS-Adobe', $eps);
+    }
+
+    public function test_svg_includes_the_invitee_name_and_link(): void
+    {
+        $invite = Invite::factory()->create(['name' => 'Jane & John Doe']);
+
+        $svg = app(InviteQrCode::class)->render($invite);
+
+        $this->assertStringContainsString('Jane &amp; John Doe', $svg);
+        $this->assertStringContainsString(preg_replace('#^https?://#', '', $invite->rsvpUrl()), $svg);
+        $this->assertStringContainsString('height="720"', $svg);
+        $this->assertNotFalse(simplexml_load_string($svg), 'SVG should be well-formed XML.');
+    }
+
+    public function test_eps_includes_the_invitee_name_and_link(): void
+    {
+        $invite = Invite::factory()->create(['name' => 'Jane (JJ) Doe']);
+
+        $eps = app(InviteQrCode::class)->render($invite, QrCodeFormat::Eps);
+
+        $this->assertStringContainsString('%%BoundingBox: 0 0 600 720', $eps);
+        $this->assertStringContainsString('(Jane \\(JJ\\) Doe)', $eps);
+        $this->assertStringContainsString('('.preg_replace('#^https?://#', '', $invite->rsvpUrl()).')', $eps);
+    }
+
+    public function test_eps_transliterates_accented_names(): void
+    {
+        $invite = Invite::factory()->create(['name' => 'José Núñez']);
+
+        $eps = app(InviteQrCode::class)->render($invite, QrCodeFormat::Eps);
+
+        $this->assertStringContainsString('(Jose Nunez)', $eps);
     }
 
     public function test_inline_svg_omits_the_xml_header(): void
